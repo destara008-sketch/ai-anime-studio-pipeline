@@ -1,0 +1,33 @@
+{
+  "version": 1,
+  "spec": {
+    "id": "signed-out-gate",
+    "kind": "static",
+    "goal": "A signed-out visitor sees only the sign-in panel and no studio content",
+    "requirementIndexes": [
+      3,
+      4,
+      5
+    ],
+    "acceptanceCriteriaIndexes": [
+      6
+    ],
+    "steps": [
+      "Open the studio"
+    ],
+    "checks": [
+      {
+        "afterStep": 0,
+        "expectText": "Anime Story Studio"
+      },
+      {
+        "afterStep": 0,
+        "expectNoText": "Episode statistics"
+      },
+      {
+        "afterStep": 0,
+        "expectNoText": "No episodes yet"
+      }
+    ]
+  }
+}

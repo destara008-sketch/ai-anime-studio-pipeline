@@ -1,0 +1,137 @@
+type Value = 
+ variant {
+   "bool": bool;
+   float: float64;
+   "int": int;
+   "nat": nat;
+   "null";
+   "text": text;
+ };
+type UserRole = 
+ variant {
+   admin;
+   guest;
+   user;
+ };
+type Universe = 
+ record {
+   characters: vec Character;
+   createdAt: Timestamp;
+   id: Id;
+   logline: text;
+   name: text;
+   owner: principal;
+   powerSystem: text;
+   worldRules: vec text;
+ };
+type Timestamp = int;
+type Result__1 = 
+ record {
+   hasMore: bool;
+   rows: vec vec Cell;
+ };
+type Result_1 = 
+ variant {
+   err: Error;
+   ok;
+ };
+type Result = 
+ variant {
+   err: text;
+   ok: nat;
+ };
+type Id = nat;
+type Error = 
+ variant {
+   AmbiguousAttribute: record {
+                         field: text;
+                         sources: vec text;
+                       };
+   FrontendOriginMismatch: record {
+                             expected: vec text;
+                             got: text;
+                           };
+   FrontendOriginsNotConfigured;
+   MalformedCandid;
+   MissingField: text;
+   MixedSsoSources: record {
+                      otherKeys: vec text;
+                      ssoKeys: vec text;
+                    };
+   NoAttributes;
+   Stale: record {ageNs: nat;};
+   UnknownNonce;
+   UntrustedSsoSource: record {domain: text;};
+ };
+type EpisodeStatus = 
+ variant {
+   complete;
+   draft;
+   inProduction;
+   scripted;
+ };
+type Episode = 
+ record {
+   characterNotes: text;
+   createdAt: Timestamp;
+   id: Id;
+   number: nat;
+   owner: principal;
+   scenes: vec text;
+   script: text;
+   status: EpisodeStatus;
+   summary: text;
+   title: text;
+   universeId: Id;
+   updatedAt: Timestamp;
+ };
+type Character = 
+ record {
+   name: text;
+   personality: text;
+   role: text;
+ };
+type Cell = 
+ record {
+   name: text;
+   value: Value;
+ };
+type ArcBeat = 
+ record {
+   episodeNumber: nat;
+   premise: text;
+   title: text;
+ };
+type Arc = 
+ record {
+   beats: vec ArcBeat;
+   createdAt: Timestamp;
+   id: Id;
+   owner: principal;
+   summary: text;
+   title: text;
+   universeId: Id;
+ };
+service : {
+  _initialize_access_control: () -> ();
+  _internet_identity_sign_in_finish: () -> (Result_1);
+  _internet_identity_sign_in_start: () -> (blob);
+  assignCallerUserRole: (user: principal, role: UserRole) -> ();
+  execute: (qJson: text) -> (Result__1) query;
+  generateArc: () -> (Result);
+  generateEpisode: () -> (Result);
+  generateUniverse: (seed: text) -> (Result);
+  getApiDoc: () -> (text) query;
+  getArc: () -> (opt Arc) query;
+  getCallerUserRole: () -> (UserRole) query;
+  getEpisode: (id: nat) -> (opt Episode) query;
+  getEpisodeCount: () -> (nat) query;
+  getEpisodeStatusCounts: () -> (vec record {
+                                       EpisodeStatus;
+                                       nat;
+                                     }) query;
+  getUniverse: () -> (opt Universe) query;
+  isCallerAdmin: () -> (bool) query;
+  listEpisodes: () -> (vec Episode) query;
+  schema: () -> (text) query;
+}

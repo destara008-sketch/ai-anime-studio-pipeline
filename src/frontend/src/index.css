@@ -1,0 +1,168 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@font-face {
+  font-family: "Space Grotesk";
+  src: url("/assets/fonts/SpaceGrotesk.woff2") format("woff2");
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "General Sans";
+  src: url("/assets/fonts/GeneralSans.woff2") format("woff2");
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "JetBrains Mono";
+  src: url("/assets/fonts/JetBrainsMono.woff2") format("woff2");
+  font-display: swap;
+}
+
+@layer base {
+  :root {
+    --font-display: "Space Grotesk";
+    --font-body: "General Sans";
+    --font-mono: "JetBrains Mono";
+    --radius: 0.75rem;
+
+    --background: 0.99 0.004 300;
+    --foreground: 0.18 0.012 300;
+    --card: 1.0 0 0;
+    --card-foreground: 0.18 0.012 300;
+    --popover: 1.0 0 0;
+    --popover-foreground: 0.18 0.012 300;
+
+    --primary: 0.5 0.23 300;
+    --primary-foreground: 0.99 0.005 300;
+
+    --secondary: 0.95 0.01 300;
+    --secondary-foreground: 0.28 0.015 300;
+    --muted: 0.95 0.008 300;
+    --muted-foreground: 0.5 0.012 300;
+
+    --accent: 0.5 0.23 300;
+    --accent-foreground: 0.99 0.005 300;
+
+    --destructive: 0.55 0.22 25;
+    --destructive-foreground: 0.99 0.005 25;
+
+    --success: 0.55 0.15 155;
+    --success-foreground: 0.99 0.005 155;
+    --warning: 0.72 0.16 70;
+    --warning-foreground: 0.2 0.04 70;
+
+    --border: 0.9 0.008 300;
+    --input: 0.9 0.008 300;
+    --ring: 0.5 0.23 300;
+
+    --chart-1: 0.6 0.24 300;
+    --chart-2: 0.65 0.15 155;
+    --chart-3: 0.72 0.16 70;
+    --chart-4: 0.6 0.2 25;
+    --chart-5: 0.55 0.12 250;
+
+    --sidebar: 0.98 0.004 300;
+    --sidebar-foreground: 0.18 0.012 300;
+    --sidebar-primary: 0.5 0.23 300;
+    --sidebar-primary-foreground: 0.99 0.005 300;
+    --sidebar-accent: 0.95 0.01 300;
+    --sidebar-accent-foreground: 0.28 0.015 300;
+    --sidebar-border: 0.9 0.008 300;
+    --sidebar-ring: 0.5 0.23 300;
+  }
+
+  .dark {
+    --background: 0.145 0.006 300;
+    --foreground: 0.94 0.008 300;
+    --card: 0.185 0.008 300;
+    --card-foreground: 0.94 0.008 300;
+    --popover: 0.21 0.01 300;
+    --popover-foreground: 0.94 0.008 300;
+
+    --primary: 0.66 0.24 300;
+    --primary-foreground: 0.145 0.006 300;
+
+    --secondary: 0.24 0.012 300;
+    --secondary-foreground: 0.86 0.008 300;
+    --muted: 0.24 0.01 300;
+    --muted-foreground: 0.62 0.012 300;
+
+    --accent: 0.66 0.24 300;
+    --accent-foreground: 0.145 0.006 300;
+
+    --destructive: 0.63 0.2 22;
+    --destructive-foreground: 0.96 0.008 22;
+
+    --success: 0.7 0.16 155;
+    --success-foreground: 0.145 0.006 155;
+    --warning: 0.8 0.15 72;
+    --warning-foreground: 0.16 0.02 72;
+
+    --border: 0.28 0.012 300;
+    --input: 0.3 0.014 300;
+    --ring: 0.66 0.24 300;
+
+    --chart-1: 0.66 0.24 300;
+    --chart-2: 0.7 0.16 155;
+    --chart-3: 0.8 0.15 72;
+    --chart-4: 0.63 0.2 22;
+    --chart-5: 0.6 0.12 250;
+
+    --sidebar: 0.185 0.008 300;
+    --sidebar-foreground: 0.94 0.008 300;
+    --sidebar-primary: 0.66 0.24 300;
+    --sidebar-primary-foreground: 0.145 0.006 300;
+    --sidebar-accent: 0.24 0.012 300;
+    --sidebar-accent-foreground: 0.86 0.008 300;
+    --sidebar-border: 0.28 0.012 300;
+    --sidebar-ring: 0.66 0.24 300;
+  }
+
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground font-body antialiased;
+  }
+  h1,
+  h2,
+  h3,
+  h4 {
+    @apply font-display tracking-tight;
+  }
+}
+
+@layer utilities {
+  .transition-smooth {
+    transition-property: color, background-color, border-color,
+      text-decoration-color, fill, stroke, outline-color, opacity, box-shadow,
+      transform, filter, backdrop-filter;
+    transition-duration: 0.3s;
+    transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .bg-grain {
+    background-image: radial-gradient(
+      oklch(var(--primary) / 0.08) 1px,
+      transparent 1px
+    );
+    background-size: 22px 22px;
+  }
+
+  .text-gradient-primary {
+    background-image: linear-gradient(
+      100deg,
+      oklch(var(--foreground)),
+      oklch(var(--primary))
+    );
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  .script-body {
+    @apply font-mono text-sm leading-relaxed whitespace-pre-wrap text-foreground/90;
+  }
+}

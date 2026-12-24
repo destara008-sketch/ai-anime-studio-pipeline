@@ -1,0 +1,42 @@
+{
+  "version": 1,
+  "flows": {
+    "episode-script-and-dashboard": {
+      "flowId": "episode-script-and-dashboard",
+      "specDigest": "cf02936203fd4a9e48d07c85f6bcd89cc03cde01b218e3878df79efd62246a51",
+      "status": "record-failed",
+      "recordedAt": "2026-12-24T03:58:28.068Z",
+      "recordedBy": "deepseek-v4.1-flash",
+      "entries": [
+        "779edef30d96ed3f82406de9606722c50b05e1ee7b26879a617dd10c4f7ce42f.json"
+      ],
+      "quarantined": true,
+      "quarantineFailure": "at steps[1] (\"Press Generate next episode\"): act ACTION_FAILED: agent.act failed: Pressed \"Generate next episode\"; the button showed \"Writing episode 1…\" then returned to normal with an alert: \"Could not parse the generated episode\" and a Retry button. No episode was created (Episodes still shows \"No episodes yet\")."
+    },
+    "signed-out-gate": {
+      "flowId": "signed-out-gate",
+      "specDigest": "33a195514941919458d66917ec49a5cf9a42b5e6aaf1bf00a24f10262a0783f0",
+      "status": "record-failed",
+      "recordedAt": "2026-12-24T03:58:28.067Z",
+      "recordedBy": "deepseek-v4.1-flash",
+      "entries": [
+        "635cc4e5b534894f0565e32674d1a1b68390e92242340fc9072c38d9d68a6183.json"
+      ],
+      "quarantined": true,
+      "quarantineFailure": "at steps[0] (\"Open the studio\"): expect ASSERTION_FAILED: expect.toHaveCount failed locator: getByText(/No\\s*episodes\\s*yet/i, visible: true) expected: count 0 observed: count 1 (match count 1)"
+    },
+    "universe-and-arc": {
+      "flowId": "universe-and-arc",
+      "specDigest": "974ae3251240c6b5a70ee7e1e7d28cc67aee025e6738bdb26751b112c31b5900",
+      "status": "record-failed",
+      "recordedAt": "2026-12-24T03:58:28.068Z",
+      "recordedBy": "deepseek-v4.1-flash",
+      "entries": [
+        "1cdd2a3893fc8f71607096242f39ec56910c0a9412c34419d4cad33e6f47a5a5.json",
+        "9563aec295ce4a3e8b37cef8f0bc4c3bc522a5c872d8552b59d8a7eec2516628.json"
+      ],
+      "quarantined": true,
+      "quarantineFailure": "at steps[2] (\"Press Plan arc\"): act ACTION_FAILED: agent.act failed: Pressed Plan arc; the button showed \"Planning the arc…\" then returned an alert \"Could not parse the generated arc\" with a Retry button. Retried once and the same error appeared again; the Arc plan panel still shows \"No arc planned yet\"."
+    }
+  }
+}

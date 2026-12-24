@@ -1,0 +1,141 @@
+// Version: 4.0.0
+type AccessControlState__204832294 =
+  {
+    var adminAssigned : Bool;
+    userRoles : Map__708614415<Principal, UserRole__256279894>
+  };
+type ArcBeat__709204411 = {episodeNumber : Nat; premise : Text; title : Text};
+type ArcBeat__870083657 = {episodeNumber : Nat; premise : Text; title : Text};
+type Arc__898479607 =
+  {
+    beats : [ArcBeat__870083657];
+    createdAt : Timestamp__301639476;
+    id : Id__389469852;
+    owner : Principal;
+    summary : Text;
+    title : Text;
+    universeId : Id__389469852
+  };
+type Arc__987430389 =
+  {
+    beats : [ArcBeat__709204411];
+    createdAt : Int;
+    id : Nat;
+    owner : Principal;
+    summary : Text;
+    title : Text;
+    universeId : Nat
+  };
+type Character__684264762 = {name : Text; personality : Text; role : Text};
+type Character__822462257 = {name : Text; personality : Text; role : Text};
+type Data__788600287<K, V> =
+  {var count : Nat__402453670; kvs : [var ?(K, V)]};
+type EpisodeStatus__62173101 = {#complete; #draft; #inProduction; #scripted};
+type EpisodeStatus__697676700 = {#complete; #draft; #inProduction; #scripted};
+type Episode__443696734 =
+  {
+    characterNotes : Text;
+    createdAt : Int;
+    id : Nat;
+    number : Nat;
+    owner : Principal;
+    scenes : [Text];
+    script : Text;
+    status : EpisodeStatus__62173101;
+    summary : Text;
+    title : Text;
+    universeId : Nat;
+    updatedAt : Int
+  };
+type Episode__591354721 =
+  {
+    characterNotes : Text;
+    createdAt : Timestamp__301639476;
+    id : Id__389469852;
+    number : Nat;
+    owner : Principal;
+    scenes : [Text];
+    script : Text;
+    status : EpisodeStatus__697676700;
+    summary : Text;
+    title : Text;
+    universeId : Id__389469852;
+    updatedAt : Timestamp__301639476
+  };
+type Id__389469852 = Nat;
+type Internal__490304972<K, V> =
+  {children : [var ?Node__431649168<K, V>]; data : Data__788600287<K, V>};
+type Leaf__980843946<K, V> = {data : Data__788600287<K, V>};
+type Map__708614415<K, V> = Map__971250969<K, V>;
+type Map__89396485<K, V> =
+  {var root : Node__431649168<K, V>; var size : Nat__402453670};
+type Map__971250969<K, V> = Map__89396485<K, V>;
+type Nat__402453670 = Nat__920180692;
+type Nat__920180692 = Nat;
+type NewActor__918739648 =
+  {
+    accessControlState : AccessControlState__204832294;
+    arcs : Map__708614415<Nat, Arc__987430389>;
+    episodes : Map__708614415<Nat, Episode__443696734>;
+    state :
+      {
+        var nextArcId : Nat;
+        var nextEpisodeId : Nat;
+        var nextUniverseId : Nat
+      };
+    universes : Map__708614415<Nat, Universe__889780147>
+  };
+type Node__431649168<K, V> =
+  {#internal : Internal__490304972<K, V>; #leaf : Leaf__980843946<K, V>};
+type OldActor__1026662146 = {};
+type Timestamp__301639476 = Int;
+type Universe__702402239 =
+  {
+    characters : [Character__684264762];
+    createdAt : Timestamp__301639476;
+    id : Id__389469852;
+    logline : Text;
+    name : Text;
+    owner : Principal;
+    powerSystem : Text;
+    worldRules : [Text]
+  };
+type Universe__889780147 =
+  {
+    characters : [Character__822462257];
+    createdAt : Int;
+    id : Nat;
+    logline : Text;
+    name : Text;
+    owner : Principal;
+    powerSystem : Text;
+    worldRules : [Text]
+  };
+type UserRole__256279894 = {#admin; #guest; #user};
+{
+  "20261224_000000" : (_old : OldActor__1026662146) -> NewActor__918739648
+}
+actor  {
+  stable accessControlState :
+    {
+      var adminAssigned : Bool;
+      userRoles : Map__708614415<Principal, UserRole__256279894>
+    };
+  stable arcs :
+    {
+      var root : Node__431649168<Nat, Arc__898479607>;
+      var size : Nat__402453670
+    };
+  stable episodes :
+    {
+      var root : Node__431649168<Nat, Episode__591354721>;
+      var size : Nat__402453670
+    };
+  stable state :
+    {var nextArcId : Nat; var nextEpisodeId : Nat; var nextUniverseId : Nat};
+  stable universes :
+    {
+      var root : Node__431649168<Nat, Universe__702402239>;
+      var size : Nat__402453670
+    }
+};

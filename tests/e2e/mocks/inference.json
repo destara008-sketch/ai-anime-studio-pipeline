@@ -1,0 +1,20 @@
+{
+  "version": 1,
+  "rules": [
+    {
+      "flowId": "episode-script-and-dashboard",
+      "match": "episode",
+      "reply": "{\"title\":\"The First Forging\",\"summary\":\"Rin forges her first blade from a childhood memory.\",\"script\":\"I never meant to sell my childhood. The forge was cold when I pressed my palm to it, and the memory came loose like a tooth. \\\"You will not get it back,\\\" Master Oda said. I struck anyway. Somewhere below the tide, something answered.\",\"characterNotes\":\"Rin Kaze: stubborn, quietly kind. Master Oda: wry, secretive.\",\"scenes\":[\"The cold forge at dawn\",\"The tide wall at dusk\"]}"
+    },
+    {
+      "flowId": "universe-and-arc",
+      "match": "universe",
+      "reply": "{\"name\":\"Ashfall Requiem\",\"logline\":\"A drowned city where memories are currency.\",\"characters\":[{\"name\":\"Rin Kaze\",\"personality\":\"Stubborn and quietly kind\",\"role\":\"Protagonist\"},{\"name\":\"Master Oda\",\"personality\":\"Wry and secretive\",\"role\":\"Mentor\"}],\"powerSystem\":\"Memory-forging: memories are smithed into blades.\",\"worldRules\":[\"Memories spent are lost forever\",\"The tide erases any name spoken aloud\"]}"
+    },
+    {
+      "flowId": "universe-and-arc",
+      "match": "arc",
+      "reply": "{\"title\":\"The Drowned Ledger\",\"summary\":\"Rin hunts the ledger that can restore the city's stolen memories.\",\"beats\":[{\"episodeNumber\":1,\"title\":\"The First Forging\",\"premise\":\"Rin forges her first blade from a childhood memory.\"},{\"episodeNumber\":2,\"title\":\"Names in the Tide\",\"premise\":\"Rin learns the tide steals every spoken name.\"}]}"
+    }
+  ]
+}

@@ -1,0 +1,70 @@
+{
+  "version": 1,
+  "spec": {
+    "id": "episode-script-and-dashboard",
+    "kind": "interactive",
+    "goal": "Generate an episode script, see it listed with its status, and reopen it after a reload",
+    "requirementIndexes": [
+      1,
+      2,
+      3,
+      4,
+      6
+    ],
+    "acceptanceCriteriaIndexes": [
+      2,
+      3,
+      4,
+      5
+    ],
+    "steps": [
+      "Sign in",
+      "Press Generate next episode",
+      "Press View script",
+      "Reload the page",
+      "Press View script"
+    ],
+    "checks": [
+      {
+        "afterStep": 0,
+        "expectText": "Anime Story Studio"
+      },
+      {
+        "afterStep": 1,
+        "expectText": "The First Forging"
+      },
+      {
+        "afterStep": 1,
+        "expectText": "Scripted"
+      },
+      {
+        "afterStep": 2,
+        "expectText": "I never meant to sell my childhood"
+      },
+      {
+        "afterStep": 2,
+        "expectText": "The cold forge at dawn"
+      },
+      {
+        "afterStep": 3,
+        "expectText": "Anime Story Studio"
+      },
+      {
+        "afterStep": 4,
+        "expectText": "The First Forging"
+      },
+      {
+        "afterStep": 4,
+        "expectText": "I never meant to sell my childhood"
+      }
+    ],
+    "mocks": {
+      "inference": [
+        {
+          "match": "episode",
+          "reply": "{\"title\":\"The First Forging\",\"summary\":\"Rin forges her first blade from a childhood memory.\",\"script\":\"I never meant to sell my childhood. The forge was cold when I pressed my palm to it, and the memory came loose like a tooth. \\\"You will not get it back,\\\" Master Oda said. I struck anyway. Somewhere below the tide, something answered.\",\"characterNotes\":\"Rin Kaze: stubborn, quietly kind. Master Oda: wry, secretive.\",\"scenes\":[\"The cold forge at dawn\",\"The tide wall at dusk\"]}"
+        }
+      ]
+    }
+  }
+}

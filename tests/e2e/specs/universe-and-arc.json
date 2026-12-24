@@ -1,0 +1,60 @@
+{
+  "version": 1,
+  "spec": {
+    "id": "universe-and-arc",
+    "kind": "interactive",
+    "goal": "Generate an original universe and plan a multi-episode arc",
+    "requirementIndexes": [
+      0,
+      1,
+      2
+    ],
+    "acceptanceCriteriaIndexes": [
+      0,
+      1
+    ],
+    "steps": [
+      "Sign in",
+      "Type A drowned city where memories are currency into the Genre or theme seed field and press Generate universe",
+      "Press Plan arc"
+    ],
+    "checks": [
+      {
+        "afterStep": 0,
+        "expectText": "Anime Story Studio"
+      },
+      {
+        "afterStep": 1,
+        "expectText": "Ashfall Requiem"
+      },
+      {
+        "afterStep": 1,
+        "expectText": "Rin Kaze"
+      },
+      {
+        "afterStep": 1,
+        "expectText": "Memory-forging"
+      },
+      {
+        "afterStep": 2,
+        "expectText": "The Drowned Ledger"
+      },
+      {
+        "afterStep": 2,
+        "expectText": "The First Forging"
+      }
+    ],
+    "mocks": {
+      "inference": [
+        {
+          "match": "universe",
+          "reply": "{\"name\":\"Ashfall Requiem\",\"logline\":\"A drowned city where memories are currency.\",\"characters\":[{\"name\":\"Rin Kaze\",\"personality\":\"Stubborn and quietly kind\",\"role\":\"Protagonist\"},{\"name\":\"Master Oda\",\"personality\":\"Wry and secretive\",\"role\":\"Mentor\"}],\"powerSystem\":\"Memory-forging: memories are smithed into blades.\",\"worldRules\":[\"Memories spent are lost forever\",\"The tide erases any name spoken aloud\"]}"
+        },
+        {
+          "match": "arc",
+          "reply": "{\"title\":\"The Drowned Ledger\",\"summary\":\"Rin hunts the ledger that can restore the city's stolen memories.\",\"beats\":[{\"episodeNumber\":1,\"title\":\"The First Forging\",\"premise\":\"Rin forges her first blade from a childhood memory.\"},{\"episodeNumber\":2,\"title\":\"Names in the Tide\",\"premise\":\"Rin learns the tide steals every spoken name.\"}]}"
+        }
+      ]
+    }
+  }
+}
